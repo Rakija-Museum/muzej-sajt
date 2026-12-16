@@ -258,11 +258,16 @@ address { font-style: normal; }
   .header__inner { gap: 8px; }
   .langs a { padding: 6px 5px; font-size: 13px; }
   .header__logo img { height: 46px; }
-  .hero { height: max(560px, 86vh); }
-  .hero__art img { object-position: 44% 35%; }
-  .hero__content { flex-direction: column; align-items: flex-start; gap: 24px; bottom: 40px; }
-  .hero::after { height: 70%; }
-  .hero__btn { white-space: normal; }
+  /* Телефон: иллюстрация отдельным блоком сверху, текст под ней на белом — ничего не наезжает */
+  .hero { height: auto; padding-top: var(--header-h); padding-bottom: 48px; }
+  .hero::after { display: none; }
+  .hero::before { height: 120px; }
+  .hero__art { position: relative; inset: auto; height: 46vh; min-height: 280px; max-height: 420px; }
+  .hero__art img { object-position: 42% 30%; }
+  .hero__art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%;
+    background: linear-gradient(to top, #fff, rgba(255,255,255,0)); }
+  .hero__content { position: relative; bottom: auto; flex-direction: column; align-items: stretch; gap: 24px; padding-top: 4px; }
+  .hero__btn { text-align: center; font-size: 14px; letter-spacing: .1em; padding: 16px 12px; }
   .intro { padding: 56px 0 64px; }
   .section { padding: 72px 0; }
   .lead { font-size: 18px; }

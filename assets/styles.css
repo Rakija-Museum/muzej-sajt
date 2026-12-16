@@ -149,7 +149,7 @@ p { margin: 0 0 1em; }
 .slider__dots button.is-active { background: var(--red); }
 
 /* ---------- 3. Вкус Сербии ---------- */
-.taste { background: var(--tint); }
+.taste { background: var(--tint); overflow: hidden; }
 .taste__grid { display: grid; grid-template-columns: 6fr 6fr; gap: 72px; align-items: center; }
 .taste__media { position: relative; }
 .taste__media .ph { background-color: var(--white); }
@@ -226,6 +226,7 @@ address { font-style: normal; }
   .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .header.menu-open { background: var(--white); }
   .exhibition__grid, .taste__grid, .visit__grid { grid-template-columns: 1fr; gap: 48px; }
+  .toast { right: 12px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {

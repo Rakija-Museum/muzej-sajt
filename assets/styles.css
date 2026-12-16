@@ -1,0 +1,263 @@
+/* Цвета и шрифт — строго по брендбуку (стр. 23–24) */
+@font-face {
+  font-family: "Ysabeau";
+  src: url("fonts/ysabeau.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+:root {
+  --red: #E41F1A;
+  --grey: #333233;
+  --white: #FFFFFF;
+  --tint: #F4F4F4;          /* светлый оттенок серого для подложек */
+  --muted: #6b6a6b;         /* серый бренда, ослабленный, для подписей */
+  --wrap: 1200px;
+  --header-h: 76px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  font-family: "Ysabeau", "Segoe UI", Arial, sans-serif;
+  /* Китайские иероглифы берутся из системного шрифта устройства (Ysabeau их не содержит) */
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--grey);
+  background: var(--white);
+  font-weight: 450;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1em; }
+.container { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Шапка ---------- */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--header-h);
+  background: rgba(255,255,255,0);
+  transition: background .3s, box-shadow .3s;
+}
+.header.is-solid { background: var(--white); box-shadow: 0 1px 0 rgba(51,50,51,.12); }
+.header__inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+.header__logo { flex: 0 0 auto; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.header.is-solid .header__logo { opacity: 1; pointer-events: auto; }
+.header__logo img { height: 44px; width: auto; }
+.nav { display: flex; gap: 28px; margin-left: auto; }
+.nav a {
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  letter-spacing: .14em; text-transform: uppercase;
+  padding: 6px 0; border-bottom: 2px solid transparent;
+}
+.nav a:hover, .nav a.is-active { border-bottom-color: var(--red); }
+.langs { display: flex; gap: 2px; }
+.langs a {
+  font-size: 14px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
+  padding: 6px 8px; color: var(--muted);
+}
+.langs a:hover { color: var(--grey); }
+.langs a[aria-current="page"] { color: var(--red); }
+.burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; padding: 8px; }
+.burger span:not(.sr-only) { display: block; height: 2px; background: var(--grey); margin: 5px 0; transition: transform .25s, opacity .25s; }
+
+/* ---------- Кнопки, заголовки ---------- */
+.btn {
+  display: inline-block; text-decoration: none;
+  background: var(--red); color: var(--white);
+  font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase;
+  padding: 16px 30px; border-radius: 0;
+  transition: background .2s;
+}
+.btn:hover { background: #c41612; }
+.kicker {
+  margin-top: 0;
+  font-size: 14px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.kicker::before { content: ""; width: 36px; height: 2px; background: currentColor; }
+.kicker--light { color: var(--white); }
+.kicker--light::before { background: var(--red); }
+.h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; font-weight: 700; margin: 0 0 28px; letter-spacing: -.01em; }
+.lead { font-size: 20px; }
+.lead--big { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.4; font-weight: 500; }
+.section { padding: 110px 0; }
+.link { color: var(--grey); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--grey); }
+.link:hover { color: var(--red); border-color: var(--red); }
+
+/* ---------- Орнамент (брендбук, вариант 3) ---------- */
+.ornament {
+  height: 34px;
+  background: url("img/ornament-3.png") repeat-x center / auto 100%;
+}
+.ornament--dark { height: 26px; }
+
+/* ---------- 1. Первый экран ---------- */
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + 20px);
+  text-align: center;
+  overflow: hidden;
+}
+.hero__content { position: relative; z-index: 2; }
+.hero__logo { width: 230px; height: auto; margin: 0 auto 34px; }
+.hero__title {
+  font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 700;
+  margin: 0 auto 26px; max-width: 16ch; letter-spacing: -.01em;
+}
+.hero__text { max-width: 720px; margin: 0 auto 36px; font-size: 20px; }
+.hero__art { position: relative; z-index: 1; overflow: hidden; }
+.hero__art img { width: min(1600px, 100%); height: auto; margin: 0 auto; }
+.hero__art::before { /* мягкий переход от текста к иллюстрации */
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 30%;
+  background: linear-gradient(var(--white), rgba(255,255,255,0));
+}
+
+/* ---------- Заглушки фото ---------- */
+.ph {
+  position: relative; aspect-ratio: 4 / 3; width: 100%;
+  background:
+    linear-gradient(135deg, rgba(51,50,51,.06) 25%, transparent 25%, transparent 50%, rgba(51,50,51,.06) 50%, rgba(51,50,51,.06) 75%, transparent 75%) 0 0 / 28px 28px,
+    var(--tint);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  text-align: center; color: var(--muted); padding: 24px;
+}
+.ph--tall { aspect-ratio: 4 / 5; }
+.ph__n { font-size: 88px; font-weight: 800; line-height: 1; color: var(--red); }
+.ph__t { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+
+/* ---------- 2. Экспозиция ---------- */
+.exhibition__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.slider { position: relative; }
+.slider__track { position: relative; aspect-ratio: 4 / 3; overflow: hidden; touch-action: pan-y; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s ease; }
+.slide.is-active { opacity: 1; }
+.slide img, .slide .ph { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+.slider__ui { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.slider__btn {
+  width: 48px; height: 48px; border: 2px solid var(--grey); background: none; cursor: pointer;
+  font-size: 20px; color: var(--grey); transition: background .2s, color .2s;
+}
+.slider__btn:hover { background: var(--grey); color: var(--white); }
+.slider__dots { display: flex; gap: 10px; }
+.slider__dots button {
+  width: 34px; height: 4px; border: 0; padding: 0; cursor: pointer; background: rgba(51,50,51,.2);
+}
+.slider__dots button.is-active { background: var(--red); }
+
+/* ---------- 3. Вкус Сербии ---------- */
+.taste { background: var(--tint); }
+.taste__grid { display: grid; grid-template-columns: 6fr 6fr; gap: 72px; align-items: center; }
+.taste__media { position: relative; }
+.taste__media .ph { background-color: var(--white); }
+.toast {
+  position: absolute; right: -28px; bottom: -40px; margin: 0;
+  font-size: clamp(54px, 7vw, 104px); line-height: 1; font-weight: 800; font-style: italic;
+  color: var(--red); letter-spacing: -.02em;
+  transform: rotate(-6deg);
+}
+
+/* ---------- 4. Вопросы ---------- */
+.questions { background: var(--grey); color: var(--white); padding: 0 0 110px; }
+.questions .ornament { margin-bottom: 90px; }
+.questions__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 72px; margin-top: 36px; }
+.qa { margin: 0; font-weight: inherit; }
+.qa:nth-child(2) { padding-top: 70px; }
+.qa:nth-child(4) { padding-top: 40px; }
+.qa__big {
+  display: block; font-size: clamp(44px, 6vw, 92px); line-height: .95; font-weight: 700; letter-spacing: -.02em;
+}
+.qa:nth-child(odd) .qa__big { color: var(--red); }
+.qa__small { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; margin-top: 12px; font-weight: 500; }
+.qa__pre { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; margin-bottom: 8px; font-weight: 500; }
+.questions__rule { border: 0; height: 1px; background: rgba(255,255,255,.25); margin: 90px 0 70px; }
+.questions__final {
+  text-align: center; margin: 0 auto; max-width: 18ch;
+  font-size: clamp(36px, 5vw, 72px); line-height: 1.05; font-weight: 700;
+}
+
+/* ---------- 5. Посещение ---------- */
+.visit__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: stretch; }
+.visit__info { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 40px; }
+.info__icon { width: 32px; height: 32px; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
+.info__label { margin: 0 0 6px; color: var(--muted); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+address { font-style: normal; }
+.info__value { font-size: 28px; line-height: 1.15; font-weight: 700; margin-bottom: 8px; }
+.info__note { font-size: 17px; margin-bottom: 6px; }
+.visit__map { min-height: 380px; border-top: 4px solid var(--red); }
+.visit__map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; filter: grayscale(1) contrast(1.05); }
+
+/* ---------- Подвал ---------- */
+.footer { background: var(--grey); color: var(--white); font-size: 16px; }
+.footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-top: 64px; padding-bottom: 40px; }
+.footer__logo { width: 220px; height: auto; }
+.footer__h { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--red); margin-bottom: 12px; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--red); }
+.footer__ph { opacity: .6; font-style: italic; }
+.footer__bottom { border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; padding-bottom: 28px; font-size: 14px; opacity: .7; }
+
+/* ---------- Появление при прокрутке ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .slide { transition: none; }
+}
+
+/* ---------- Планшет и телефон ---------- */
+@media (max-width: 1020px) {
+  .nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; background: var(--white);
+    flex-direction: column; gap: 0; padding: 8px 24px 24px;
+    box-shadow: 0 12px 24px rgba(51,50,51,.12);
+    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: .25s;
+  }
+  .nav a { padding: 16px 0; border-bottom: 1px solid rgba(51,50,51,.1); }
+  .nav.is-open { transform: none; opacity: 1; pointer-events: auto; }
+  .langs { margin-left: auto; }
+  .burger { display: block; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .header.menu-open { background: var(--white); }
+  .exhibition__grid, .taste__grid, .visit__grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  :root { --header-h: 64px; }
+  .header__inner { gap: 12px; }
+  .header__logo img { height: 36px; }
+  .section { padding: 72px 0; }
+  .hero__logo { width: 170px; margin-bottom: 24px; }
+  .hero__text { font-size: 17px; }
+  .hero__art img { width: 170%; max-width: none; margin-left: -35%; }
+  .lead { font-size: 18px; }
+  .toast { right: 8px; bottom: -30px; }
+  .questions .ornament { margin-bottom: 56px; }
+  .questions__grid { grid-template-columns: 1fr; gap: 44px; }
+  .qa:nth-child(n) { padding-top: 0; }
+  .questions__rule { margin: 56px 0 44px; }
+  .visit__info { grid-template-columns: 1fr; gap: 36px; }
+  address { font-style: normal; }
+.info__value { font-size: 28px; }
+  .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ---------- Китайская версия ----------
+   Иероглифы — системным шрифтом устройства (PingFang / YaHei / Noto CJK): весит 0 КБ и выглядит родным.
+   Латиница и цифры остаются в Ysabeau. Разрядка и курсив для иероглифов не используются. */
+:lang(zh) body, html:lang(zh) {
+  font-family: "Ysabeau", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+html:lang(zh) body { line-height: 1.75; }
+html:lang(zh) .nav a, html:lang(zh) .btn, html:lang(zh) .kicker,
+html:lang(zh) .info__label, html:lang(zh) .footer__h, html:lang(zh) .ph__t { letter-spacing: .06em; }
+html:lang(zh) .hero__title, html:lang(zh) .h2, html:lang(zh) .qa__big, html:lang(zh) .questions__final { letter-spacing: 0; line-height: 1.2; }
+html:lang(zh) .questions__final { max-width: 14em; }
+html:lang(zh) .nav { gap: 32px; }

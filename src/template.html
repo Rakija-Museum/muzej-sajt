@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="{{_htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{_title}}</title>
+  <meta name="description" content="{{_desc}}">
+  {{SEO_HEAD}}
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#333233">
+  <link rel="preload" href="/assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/img/building-1000.webp" as="image" imagesrcset="/assets/img/building-1000.webp 1000w, /assets/img/building.webp 1671w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="{{_path}}" class="header__logo" aria-label="{{f_rights}}">
+      <img src="/assets/logo/h-{{_logo}}.webp" alt="{{f_rights}}" width="300" height="{{_hH}}">
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#exhibition">{{nav_exhibition}}</a>
+      <a href="#taste">{{nav_taste}}</a>
+      <a href="#visit">{{nav_visit}}</a>
+    </nav>
+    <div class="langs" aria-label="Language">
+      {{LANG_LINKS}}
+    </div>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">{{menu}}</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. ПЕРВЫЙ ЭКРАН -->
+  <section class="hero" id="top">
+    <div class="container hero__content">
+      <img class="hero__logo" src="/assets/logo/p-{{_logo}}.webp" alt="{{f_rights}}" width="520" height="{{_pH}}">
+      <h1 class="hero__title">{{hero_title}}</h1>
+      <div class="hero__text">
+        <p>{{hero_p1}}</p>
+        <p>{{hero_p2}}</p>
+      </div>
+      <a href="#visit" class="btn">{{hero_cta}}</a>
+    </div>
+    <div class="hero__art">
+      <img src="/assets/img/building-1000.webp"
+           srcset="/assets/img/building-1000.webp 1000w, /assets/img/building.webp 1671w"
+           sizes="(max-width: 640px) 170vw, min(1600px, 100vw)"
+           width="1671" height="941" alt="{{alt_building}}" fetchpriority="high">
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"></div>
+
+  <!-- 2. ЭКСПОЗИЦИЯ -->
+  <section class="section exhibition" id="exhibition" aria-labelledby="exh-h">
+    <div class="container exhibition__grid">
+      <div class="exhibition__text">
+        <p class="kicker">{{exh_kicker}}</p>
+        <h2 class="h2" id="exh-h">{{exh_title}}</h2>
+        <p class="lead">{{exh_text}}</p>
+      </div>
+      <div class="slider" id="slider" aria-roledescription="carousel">
+        <div class="slider__track">
+          <!-- Когда будут фото: заменить <div class="ph"> на
+               <img src="/assets/img/hall-1.webp" alt="..." width="1600" height="1200" loading="lazy"> -->
+          <figure class="slide is-active"><div class="ph"><span class="ph__n">1</span><span class="ph__t">{{ph_photo}}</span></div></figure>
+          <figure class="slide"><div class="ph"><span class="ph__n">2</span><span class="ph__t">{{ph_photo}}</span></div></figure>
+          <figure class="slide"><div class="ph"><span class="ph__n">3</span><span class="ph__t">{{ph_photo}}</span></div></figure>
+          <figure class="slide"><div class="ph"><span class="ph__n">4</span><span class="ph__t">{{ph_photo}}</span></div></figure>
+        </div>
+        <div class="slider__ui">
+          <button class="slider__btn" type="button" data-dir="-1" aria-label="{{prev}}">&#8592;</button>
+          <div class="slider__dots"></div>
+          <button class="slider__btn" type="button" data-dir="1" aria-label="{{next}}">&#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ВКУС СЕРБИИ -->
+  <section class="section taste" id="taste" aria-labelledby="taste-h">
+    <div class="container taste__grid">
+      <div class="taste__media">
+        <div class="ph ph--tall"><span class="ph__t">{{ph_taste}}</span></div>
+        <p class="toast" aria-hidden="true">{{toast}}</p>
+      </div>
+      <div class="taste__text">
+        <h2 class="kicker" id="taste-h">{{taste_kicker}}</h2>
+        <p class="lead lead--big">{{taste_p1}}</p>
+        <p class="lead">{{taste_p2}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ВОПРОСЫ -->
+  <section class="questions" aria-labelledby="q-final">
+    <div class="ornament ornament--dark" aria-hidden="true"></div>
+    <div class="container">
+      <p class="kicker kicker--light">{{q_kicker}}</p>
+      <div class="questions__grid">
+        {{QUESTIONS}}
+      </div>
+      <hr class="questions__rule">
+      <h2 class="questions__final" id="q-final">{{q_final}}</h2>
+    </div>
+  </section>
+
+  <!-- 5. СПЛАНИРУЙТЕ ПОСЕЩЕНИЕ -->
+  <section class="section visit" id="visit" aria-labelledby="visit-h">
+    <div class="container">
+      <h2 class="h2" id="visit-h">{{visit_title}}</h2>
+      <div class="visit__grid">
+        <div class="visit__info">
+          <div class="info">
+            <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3 class="info__label">{{hours_label}}</h3>
+            <p class="info__value">{{hours_value}}</p>
+            <p class="info__note">{{hours_note}}</p>
+          </div>
+          <div class="info">
+            <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>
+            <h3 class="info__label">{{ticket_label}}</h3>
+            <p class="info__value">{{ticket_value}}</p>
+            <p class="info__note">{{ticket_note}}</p>
+            <p class="info__note">{{ticket_kids}}</p>
+          </div>
+          <div class="info">
+            <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+            <h3 class="info__label">{{audio_label}}</h3>
+            <p class="info__value">SRB / EN / RU / 中文</p>
+            <p class="info__note">{{audio_note}}</p>
+          </div>
+          <div class="info">
+            <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <h3 class="info__label">{{where_label}}</h3>
+            <address class="info__value">Skadarska 13 / Simina 41</address>
+            <p class="info__note">{{where_note}}</p>
+            <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Skadarska+13,+Beograd" target="_blank" rel="noopener">{{route}} &#8599;</a>
+          </div>
+        </div>
+        <div class="visit__map">
+          <iframe title="{{map_title}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Skadarska%2013%2C%20Beograd&amp;z=16&amp;hl={{_mapHl}}&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="ornament ornament--dark" aria-hidden="true"></div>
+  <div class="container footer__grid">
+    <div>
+      <img src="/assets/logo/hd-{{_logo}}.webp" alt="{{f_rights}}" class="footer__logo" width="440" height="{{_hdH}}" loading="lazy">
+    </div>
+    <div>
+      <p class="footer__h">{{f_address}}</p>
+      <address>Skadarska 13 / Simina 41<br>11000 Beograd, Srbija</address>
+      <p>{{f_hours}}</p>
+    </div>
+    <div>
+      <p class="footer__h">{{f_contacts}}</p>
+      <!-- ЗАГЛУШКИ: заменить реальными контактами (и в build.js, блок CONTACTS) -->
+      <p><a href="tel:+381000000000">+381 00 000 0000</a><br>
+         <a href="mailto:info@rakijamuseum.rs">info@rakijamuseum.rs</a><br>
+         <a href="#" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div>
+      <p class="footer__h">{{f_legal}}</p>
+      <p class="footer__ph">{{f_legal_ph}}</p>
+    </div>
+  </div>
+  <div class="container footer__bottom">© 2026 {{f_rights}}</div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

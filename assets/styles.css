@@ -5,7 +5,9 @@
   font-weight: 1 1000;
   font-display: swap;
 }
+/* Сайт только светлый: не даём браузерам (Samsung Internet, Chrome «тёмный режим для сайтов») перекрашивать его */
 :root {
+  color-scheme: only light;
   --red: #E41F1A;
   --grey: #333233;
   --white: #FFFFFF;
@@ -54,10 +56,10 @@ p { margin: 0 0 1em; }
 .nav a:hover, .nav a.is-active { border-bottom-color: var(--red); }
 .nav a.nav__visit { color: var(--red); border-bottom-color: transparent; }
 .nav a.nav__visit:hover { color: var(--grey); }
-.langs { display: flex; gap: 2px; }
+.langs { display: flex; gap: 2px; flex-wrap: nowrap; }
 .langs a {
   font-size: 14px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
-  padding: 6px 8px; color: var(--muted);
+  padding: 6px 8px; color: var(--muted); white-space: nowrap;
 }
 .langs a:hover { color: var(--grey); }
 .langs a[aria-current="page"] { color: var(--red); }
@@ -253,7 +255,8 @@ address { font-style: normal; }
 @media (max-width: 640px) {
   body { font-size: 17px; }
   :root { --header-h: 68px; }
-  .header__inner { gap: 12px; }
+  .header__inner { gap: 8px; }
+  .langs a { padding: 6px 5px; font-size: 13px; }
   .header__logo img { height: 46px; }
   .hero { height: max(560px, 86vh); }
   .hero__art img { object-position: 44% 35%; }

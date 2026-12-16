@@ -52,7 +52,7 @@ p { margin: 0 0 1em; }
   padding: 6px 0; border-bottom: 2px solid transparent;
 }
 .nav a:hover, .nav a.is-active { border-bottom-color: var(--red); }
-.nav a.nav__visit { color: var(--red); border-bottom-color: var(--red); }
+.nav a.nav__visit { color: var(--red); border-bottom-color: transparent; }
 .nav a.nav__visit:hover { color: var(--grey); }
 .langs { display: flex; gap: 2px; }
 .langs a {
@@ -188,7 +188,8 @@ p { margin: 0 0 1em; }
 .qa__big {
   display: block; font-size: clamp(44px, 6vw, 92px); line-height: .95; font-weight: 700; letter-spacing: -.02em;
 }
-.qa:nth-child(odd) .qa__big { color: var(--red); }
+/* Красные — 1-й и 4-й вопрос (по диагонали, шахматкой); цвет привязан к позиции в сетке */
+.qa:nth-child(1) .qa__big, .qa:nth-child(4) .qa__big { color: var(--red); }
 .qa__small { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; margin-top: 12px; font-weight: 500; }
 .qa__pre { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; margin-bottom: 8px; font-weight: 500; }
 .questions__rule { border: 0; height: 1px; background: rgba(255,255,255,.25); margin: 90px 0 70px; }

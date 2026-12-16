@@ -52,7 +52,8 @@ p { margin: 0 0 1em; }
   padding: 6px 0; border-bottom: 2px solid transparent;
 }
 .nav a:hover, .nav a.is-active { border-bottom-color: var(--red); }
-.nav__mobile-only { display: none; }
+.nav a.nav__visit { color: var(--red); border-bottom-color: var(--red); }
+.nav a.nav__visit:hover { color: var(--grey); }
 .langs { display: flex; gap: 2px; }
 .langs a {
   font-size: 14px; font-weight: 700; letter-spacing: .08em; text-decoration: none;
@@ -237,8 +238,6 @@ address { font-style: normal; }
   .nav a { padding: 16px 0; border-bottom: 1px solid rgba(51,50,51,.1); }
   .nav.is-open { transform: none; opacity: 1; pointer-events: auto; }
   .langs { margin-left: auto; }
-  .header__cta { display: none; }
-  .nav__mobile-only { display: block; }
   .nav { margin: 0; }
   .intro__grid { grid-template-columns: 1fr; gap: 40px; }
   .intro__info { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.2); padding-top: 32px; }

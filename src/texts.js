@@ -36,8 +36,8 @@ module.exports = {
     q: [
       { big: "Сколько слив", small: "в одной бутылке ракии?" },
       { pre: "Кто главный производитель", big: "бутылок", small: "для домашней ракии?" },
-      { big: "Микки Маус.", small: "Что он делал на Балканах?" },
-      { big: "Сливовица.", small: "Как она попала в мировую литературу?" }
+      { big: "Сливовица.", small: "Как она попала в мировую литературу?" },
+      { big: "Микки Маус.", small: "Что он делал на Балканах?" }
     ],
     q_final: "Может ли напиток рассказать историю целой страны?",
     visit_title: "Спланируйте посещение",
@@ -96,8 +96,8 @@ module.exports = {
     q: [
       { big: "How many plums", small: "go into one bottle of rakija?" },
       { pre: "Who is the main maker of", big: "bottles", small: "for homemade rakija?" },
-      { big: "Mickey Mouse.", small: "What was he doing in the Balkans?" },
-      { big: "Šljivovica.", small: "How did it make its way into world literature?" }
+      { big: "Šljivovica.", small: "How did it make its way into world literature?" },
+      { big: "Mickey Mouse.", small: "What was he doing in the Balkans?" }
     ],
     q_final: "Can a drink tell the story of a whole country?",
     visit_title: "Plan your visit",
@@ -156,8 +156,8 @@ module.exports = {
     q: [
       { big: "Koliko šljiva", small: "ima u jednoj flaši rakije?" },
       { pre: "Ko je glavni proizvođač", big: "flaša", small: "za domaću rakiju?" },
-      { big: "Miki Maus.", small: "Šta je radio na Balkanu?" },
-      { big: "Šljivovica.", small: "Kako je dospela u svetsku književnost?" }
+      { big: "Šljivovica.", small: "Kako je dospela u svetsku književnost?" },
+      { big: "Miki Maus.", small: "Šta je radio na Balkanu?" }
     ],
     q_final: "Može li jedno piće da ispriča istoriju cele zemlje?",
     visit_title: "Planirajte posetu",
@@ -215,8 +215,8 @@ module.exports = {
     q: [
       { big: "多少颗李子", small: "才能酿成一瓶拉基亚酒？" },
       { pre: "谁是家酿拉基亚酒", big: "酒瓶", small: "的主要生产商？" },
-      { big: "米老鼠。", small: "他在巴尔干做了什么？" },
-      { big: "李子白兰地。", small: "它是如何走进世界文学的？" }
+      { big: "李子白兰地。", small: "它是如何走进世界文学的？" },
+      { big: "米老鼠。", small: "他在巴尔干做了什么？" }
     ],
     q_final: "一种酒能讲述整个国家的历史吗？",
     visit_title: "参观指南",

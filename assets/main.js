@@ -10,6 +10,10 @@
     });
   });
 
+  /* ---------- Шапка: прозрачная над картинкой, белая после прокрутки ---------- */
+  function onScroll() { header.classList.toggle("is-solid", window.scrollY > 40 || nav.classList.contains("is-open")); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   /* ---------- Мобильное меню ---------- */
   var burger = document.getElementById("burger"), nav = document.getElementById("nav");
   function closeMenu() { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
@@ -17,8 +21,10 @@
     var open = !nav.classList.contains("is-open");
     nav.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
+    onScroll();
   });
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+  onScroll();
 
   /* ---------- Подсветка активного пункта меню ---------- */
   if ("IntersectionObserver" in window) {

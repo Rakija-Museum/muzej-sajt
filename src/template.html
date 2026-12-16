@@ -23,11 +23,12 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#exhibition">{{nav_exhibition}}</a>
       <a href="#taste">{{nav_taste}}</a>
-      <a href="#visit">{{nav_visit}}</a>
+      <a href="#visit" class="nav__mobile-only">{{nav_visit}}</a>
     </nav>
     <div class="langs" aria-label="Language">
       {{LANG_LINKS}}
     </div>
+    <a href="#visit" class="btn btn--small header__cta">{{cta_short}}</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
       <span class="sr-only">{{menu}}</span>
@@ -41,16 +42,39 @@
     <div class="hero__art">
       <img src="/assets/img/building-1000.webp"
            srcset="/assets/img/building-1000.webp 1000w, /assets/img/building.webp 1671w"
-           sizes="(max-width: 640px) 170vw, min(1200px, 100vw)"
-           width="1671" height="941" alt="{{alt_building}}" fetchpriority="high">
+           sizes="100vw" width="1671" height="941" alt="{{alt_building}}" fetchpriority="high">
     </div>
     <div class="container hero__content">
-      <h1 class="hero__title">{{hero_title}}</h1>
       <div class="hero__text">
-        <p>{{hero_p1}}</p>
-        <p>{{hero_p2}}</p>
+        <h1 class="hero__title">{{hero_title}}</h1>
+        <p class="hero__sub">{{hero_sub}}</p>
+        <p class="hero__place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          {{place}}
+        </p>
       </div>
-      <a href="#visit" class="btn">{{hero_cta}}</a>
+      <a href="#visit" class="btn hero__btn">{{hero_cta}} <span aria-hidden="true">&#9656;</span></a>
+    </div>
+  </section>
+
+  <!-- Полоса-вступление (как у V&A под первым экраном) -->
+  <section class="intro" aria-label="{{f_rights}}">
+    <div class="container intro__grid">
+      <div>
+        <p class="intro__lead">{{hero_p1}}</p>
+        <p class="intro__more">{{hero_p2}}</p>
+      </div>
+      <div class="intro__info">
+        <div class="intro__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>
+          <div><p class="intro__h">{{ticket_label}} · {{ticket_value}}</p><p>{{ticket_note}}</p></div>
+        </div>
+        <div class="intro__item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><p class="intro__h">{{hours_value}}</p><p>{{hours_note}}</p></div>
+        </div>
+        <a href="#visit" class="intro__link">{{hero_cta}} <span aria-hidden="true">&#9656;</span></a>
+      </div>
     </div>
   </section>
 

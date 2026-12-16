@@ -10,19 +10,13 @@
     });
   });
 
-  /* ---------- Шапка: становится белой после первого экрана ---------- */
-  function onScroll() { header.classList.toggle("is-solid", window.scrollY > 240); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
   /* ---------- Мобильное меню ---------- */
   var burger = document.getElementById("burger"), nav = document.getElementById("nav");
-  function closeMenu() { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); header.classList.remove("menu-open"); }
+  function closeMenu() { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
   burger.addEventListener("click", function () {
     var open = !nav.classList.contains("is-open");
     nav.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    header.classList.toggle("menu-open", open);
   });
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
 

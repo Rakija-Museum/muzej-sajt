@@ -12,7 +12,7 @@
   --tint: #F4F4F4;          /* светлый оттенок серого для подложек */
   --muted: #6b6a6b;         /* серый бренда, ослабленный, для подписей */
   --wrap: 1200px;
-  --header-h: 76px;
+  --header-h: 92px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
@@ -38,14 +38,11 @@ p { margin: 0 0 1em; }
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   height: var(--header-h);
-  background: rgba(255,255,255,0);
-  transition: background .3s, box-shadow .3s;
+  background: var(--white);
 }
-.header.is-solid { background: var(--white); box-shadow: 0 1px 0 rgba(51,50,51,.12); }
 .header__inner { height: 100%; display: flex; align-items: center; gap: 32px; }
-.header__logo { flex: 0 0 auto; opacity: 0; pointer-events: none; transition: opacity .3s; }
-.header.is-solid .header__logo { opacity: 1; pointer-events: auto; }
-.header__logo img { height: 44px; width: auto; }
+.header__logo { flex: 0 0 auto; display: block; }
+.header__logo img { height: 66px; width: auto; }
 .nav { display: flex; gap: 28px; margin-left: auto; }
 .nav a {
   text-decoration: none; font-weight: 600; font-size: 15px;
@@ -98,23 +95,19 @@ p { margin: 0 0 1em; }
 /* ---------- 1. Первый экран ---------- */
 .hero {
   position: relative;
-  padding-top: calc(var(--header-h) + 20px);
+  padding-top: var(--header-h);
+  padding-bottom: 96px;
   text-align: center;
   overflow: hidden;
 }
 .hero__content { position: relative; z-index: 2; }
-.hero__logo { width: 230px; height: auto; margin: 0 auto 34px; }
 .hero__title {
   font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 700;
-  margin: 0 auto 26px; max-width: 16ch; letter-spacing: -.01em;
+  margin: 8px auto 26px; max-width: 16ch; letter-spacing: -.01em;
 }
 .hero__text { max-width: 720px; margin: 0 auto 36px; font-size: 20px; }
 .hero__art { position: relative; z-index: 1; overflow: hidden; }
-.hero__art img { width: min(1600px, 100%); height: auto; margin: 0 auto; }
-.hero__art::before { /* мягкий переход от текста к иллюстрации */
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 30%;
-  background: linear-gradient(var(--white), rgba(255,255,255,0));
-}
+.hero__art img { width: min(1200px, 100%); height: auto; margin: 0 auto; }
 
 /* ---------- Заглушки фото ---------- */
 .ph {
@@ -224,18 +217,17 @@ address { font-style: normal; }
   .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .header.menu-open { background: var(--white); }
   .exhibition__grid, .taste__grid, .visit__grid { grid-template-columns: 1fr; gap: 48px; }
   .toast { right: 12px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  :root { --header-h: 64px; }
+  :root { --header-h: 68px; }
   .header__inner { gap: 12px; }
-  .header__logo img { height: 36px; }
+  .header__logo img { height: 46px; }
+  .hero { padding-bottom: 64px; }
   .section { padding: 72px 0; }
-  .hero__logo { width: 170px; margin-bottom: 24px; }
   .hero__text { font-size: 17px; }
   .hero__art img { width: 170%; max-width: none; margin-left: -35%; }
   .lead { font-size: 18px; }

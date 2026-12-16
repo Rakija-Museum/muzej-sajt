@@ -38,20 +38,19 @@
 <main>
   <!-- 1. ПЕРВЫЙ ЭКРАН -->
   <section class="hero" id="top">
+    <div class="hero__art">
+      <img src="/assets/img/building-1000.webp"
+           srcset="/assets/img/building-1000.webp 1000w, /assets/img/building.webp 1671w"
+           sizes="(max-width: 640px) 170vw, min(1200px, 100vw)"
+           width="1671" height="941" alt="{{alt_building}}" fetchpriority="high">
+    </div>
     <div class="container hero__content">
-      <img class="hero__logo" src="/assets/logo/p-{{_logo}}.webp" alt="{{f_rights}}" width="520" height="{{_pH}}">
       <h1 class="hero__title">{{hero_title}}</h1>
       <div class="hero__text">
         <p>{{hero_p1}}</p>
         <p>{{hero_p2}}</p>
       </div>
       <a href="#visit" class="btn">{{hero_cta}}</a>
-    </div>
-    <div class="hero__art">
-      <img src="/assets/img/building-1000.webp"
-           srcset="/assets/img/building-1000.webp 1000w, /assets/img/building.webp 1671w"
-           sizes="(max-width: 640px) 170vw, min(1600px, 100vw)"
-           width="1671" height="941" alt="{{alt_building}}" fetchpriority="high">
     </div>
   </section>
 

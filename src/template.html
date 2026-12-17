@@ -24,7 +24,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#exhibition">{{nav_exhibition}}</a>
       <a href="#taste">{{nav_taste}}</a>
-      <a href="#visit" class="nav__visit">{{cta_short}}</a>
+      <a href="#visit" class="nav__visit">{{nav_visit}}</a>
     </nav>
     <div class="langs" aria-label="Language">
       {{LANG_LINKS}}
@@ -47,46 +47,45 @@
     <div class="container hero__content">
       <div class="hero__text">
         <h1 class="hero__title">{{hero_title}}</h1>
-        <p class="hero__sub">{{hero_sub}}</p>
-        <p class="hero__place">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          {{place}}
-        </p>
+        <p class="hero__sub">{{hero_p1}}</p>
       </div>
-      <a href="#visit" class="btn hero__btn">{{hero_cta}} <span aria-hidden="true">&#9656;</span></a>
     </div>
   </section>
 
-  <!-- Полоса-вступление (как у V&A под первым экраном) -->
-  <section class="intro" aria-label="{{f_rights}}">
+  <!-- 2. ВТОРОЙ ЭКРАН: вступление, вопросы, билет/часы/адрес -->
+  <section class="intro" aria-labelledby="intro-final">
     <div class="container intro__grid">
       <div>
-        <p class="intro__lead">{{hero_p1}}</p>
-        <p class="intro__more">{{hero_p2}}</p>
+        <p class="intro__lead">{{intro_text}}</p>
+        <ul class="intro__qs">
+          {{QUESTIONS}}
+        </ul>
+        <h2 class="intro__final" id="intro-final">{{q_final}}</h2>
       </div>
       <div class="intro__info">
         <div class="intro__item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>
-          <div><p class="intro__h">{{ticket_label}} · {{ticket_value}}</p><p>{{ticket_note}}</p></div>
+          <p class="intro__h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>{{ticket_label}} · {{ticket_value}}</p>
+          <p class="intro__note">{{ticket_note}}</p>
         </div>
         <div class="intro__item">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><p class="intro__h">{{hours_value}}</p><p>{{hours_note}}</p></div>
+          <p class="intro__h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{hours_value}}</p>
+          <p class="intro__note">{{hours_note}}</p>
         </div>
-        <a href="#visit" class="intro__link">{{hero_cta}} <span aria-hidden="true">&#9656;</span></a>
+        <div class="intro__item">
+          <p class="intro__h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{address}}</p>
+          <p class="intro__note">{{where_note}}</p>
+        </div>
+        <a href="#visit" class="btn intro__btn">{{hero_cta}} <span aria-hidden="true">&#9656;</span></a>
       </div>
     </div>
   </section>
-
-  <div class="ornament" aria-hidden="true"></div>
 
   <!-- 2. ЭКСПОЗИЦИЯ -->
   <section class="section exhibition" id="exhibition" aria-labelledby="exh-h">
     <div class="container exhibition__grid">
       <div class="exhibition__text">
-        <p class="kicker">{{exh_kicker}}</p>
-        <h2 class="h2" id="exh-h">{{exh_title}}</h2>
-        <p class="lead">{{exh_text}}</p>
+        <h2 class="kicker" id="exh-h">{{exh_kicker}}</h2>
+        <p class="lead lead--big">{{exh_text}}</p>
       </div>
       <div class="slider" id="slider" aria-roledescription="carousel">
         <div class="slider__track">
@@ -116,21 +115,8 @@
       <div class="taste__text">
         <h2 class="kicker" id="taste-h">{{taste_kicker}}</h2>
         <p class="lead lead--big">{{taste_p1}}</p>
-        <p class="lead">{{taste_p2}}</p>
+        <p class="lead lead--big">{{taste_p2}}</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 4. ВОПРОСЫ -->
-  <section class="questions" aria-labelledby="q-final">
-    <div class="ornament ornament--dark" aria-hidden="true"></div>
-    <div class="container">
-      <p class="kicker kicker--light">{{q_kicker}}</p>
-      <div class="questions__grid">
-        {{QUESTIONS}}
-      </div>
-      <hr class="questions__rule">
-      <h2 class="questions__final" id="q-final">{{q_final}}</h2>
     </div>
   </section>
 
@@ -143,8 +129,7 @@
           <div class="info">
             <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <h3 class="info__label">{{hours_label}}</h3>
-            <p class="info__value">{{hours_value}}</p>
-            <p class="info__note">{{hours_note}}</p>
+            <p class="info__value info__value--text">{{hours_full}}</p>
           </div>
           <div class="info">
             <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></svg>
@@ -156,13 +141,13 @@
           <div class="info">
             <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
             <h3 class="info__label">{{audio_label}}</h3>
-            <p class="info__value">SRB / EN / RU / 中文</p>
             <p class="info__note">{{audio_note}}</p>
+            <p class="info__value">SRB / EN / RU / 中文</p>
           </div>
           <div class="info">
             <svg class="info__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             <h3 class="info__label">{{where_label}}</h3>
-            <address class="info__value">Skadarska 13 / Simina 41</address>
+            <address class="info__value info__value--text">{{address}}</address>
             <p class="info__note">{{where_note}}</p>
             <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Skadarska+13,+Beograd" target="_blank" rel="noopener">{{route}} &#8599;</a>
           </div>
@@ -177,7 +162,6 @@
 </main>
 
 <footer class="footer">
-  <div class="ornament ornament--dark" aria-hidden="true"></div>
   <div class="container footer__grid">
     <div>
       <img src="/assets/logo/hd-{{_logo}}.webp" alt="{{f_rights}}" class="footer__logo" width="440" height="{{_hdH}}" loading="lazy">

@@ -41,7 +41,7 @@
     var rev = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); rev.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    document.querySelectorAll(".exhibition__text, .slider, .taste__media, .taste__text, .questions__final, .info, .visit__map")
+    document.querySelectorAll(".exhibition__text, .slider, .taste__media, .taste__text, .info, .visit__map")
       .forEach(function (el) { el.classList.add("reveal"); rev.observe(el); });
   }
 

@@ -115,10 +115,9 @@ function langLinks(lang) {
 }
 
 function questions(lang) {
-  return T[lang].q.map((q) =>
-    `<p class="qa">${q.pre ? `<span class="qa__pre">${esc(q.pre)}</span>` : ""}` +
-    `<span class="qa__big">${esc(q.big)}</span><span class="qa__small">${esc(q.small)}</span></p>`
-  ).join("\n        ");
+  return T[lang].q.map((x) =>
+    `<li><p class="intro__q">${esc(x.q)}</p>${x.a ? `<p class="intro__a">— ${esc(x.a)}</p>` : ""}</li>`
+  ).join("\n          ");
 }
 
 function render(lang) {
@@ -136,7 +135,8 @@ function render(lang) {
   let html = fs.readFileSync(path.join(__dirname, "src/template.html"), "utf8");
   html = html.replace(/\{\{(\w+)\}\}/g, (m, key) => {
     if (key in special) return special[key];
-    if (typeof t[key] === "string") return esc(t[key]);
+    // **текст** в texts.js → жирный
+    if (typeof t[key] === "string") return esc(t[key]).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     throw new Error(`Нет текста "${key}" для языка ${lang} в src/texts.js`);
   });
   return html;
